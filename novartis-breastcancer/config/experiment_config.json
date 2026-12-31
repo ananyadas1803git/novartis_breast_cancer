@@ -1,0 +1,51 @@
+{
+  "project_name": "Novartis Breast Cancer Survival Prediction",
+  "random_seed": 42,
+  "day_cutoff": 99,
+  "columns": {
+    "id": "USUBJID",
+    "duration": "TIME_AFTER_DAY99",
+    "event": "EVENT",
+    "study": "STUDYTYPE",
+    "categorical_ohe": ["ETHNIC", "HISTGRAD", "STAGEBSL", "STAGEINIT"],
+    "forbidden_features": ["USUBJID", "PROGRESS", "PROGRESSDAY", "TIME_AFTER_DAY99", "EVENT", "STUDYTYPE"]
+  },
+  "paths": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "reports_dir": "reports",
+    "figures_dir": "reports/figures",
+    "artifacts_dir": "artifacts",
+    "oof_dir": "artifacts/oof",
+    "models_dir": "artifacts/models",
+    "submissions_dir": "artifacts/submissions",
+    "folds_file": "artifacts/folds.csv",
+    "sample_submission": "data/raw/sample_submission.csv",
+    "final_submission": "artifacts/submissions/submission.csv"
+  },
+  "cv": {
+    "n_splits": 5,
+    "n_repeats_tuning": 5,
+    "strategy": "StratifiedGroupKFold (stratified by EVENT, grouped by USUBJID)"
+  },
+  "evaluation": {
+    "horizons_days": [180, 365, 730, 1095, 1460],
+    "time_grid_start": 30,
+    "time_grid_stop": 1470,
+    "time_grid_step": 30,
+    "tau_ipcw_days": 1460.0,
+    "bootstrap_resamples": 2000
+  },
+  "baseline_models": {
+    "coxph": {
+      "penalizer": 0.1,
+      "l1_ratio": 0.0
+    },
+    "rsf": {
+      "n_estimators": 200,
+      "min_samples_split": 10,
+      "min_samples_leaf": 15,
+      "max_features": "sqrt"
+    }
+  }
+}

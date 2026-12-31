@@ -1,0 +1,16 @@
+# Byte-compiled / Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Virtual environments & OS files
+.venv/
+venv/
+.DS_Store
+
+# Large serialized model binaries (regenerate via scripts/run_experiment.py)
+artifacts/models/*.joblib
+
+# Local raw data (uncomment if redistributing restricted Kaggle data)
+# data/raw/*.csv

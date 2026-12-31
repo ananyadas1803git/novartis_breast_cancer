@@ -1,0 +1,9 @@
+STUDYTYPE,Model,N_Samples,N_Events,OOF_C_Index,Status
+1,Ensemble: CoxNet+RSF+EST+GBSA (zscore),0,0,,Not present in training data (cannot evaluate)
+1,Ensemble: CoxNet+RSF+GBSA (zscore),0,0,,Not present in training data (cannot evaluate)
+1,Ensemble: CoxNet+RSF+EST+GBSA (rank),0,0,,Not present in training data (cannot evaluate)
+1,GBSA (tuned),0,0,,Not present in training data (cannot evaluate)
+2,Ensemble: CoxNet+RSF+EST+GBSA (zscore),1146,606,0.6151638369659141,Evaluated (OOF)
+2,Ensemble: CoxNet+RSF+GBSA (zscore),1146,606,0.6161762663018782,Evaluated (OOF)
+2,Ensemble: CoxNet+RSF+EST+GBSA (rank),1146,606,0.6142867906225499,Evaluated (OOF)
+2,GBSA (tuned),1146,606,0.6159761349215132,Evaluated (OOF)

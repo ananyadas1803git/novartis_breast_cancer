@@ -1,0 +1,17 @@
+{
+  "selected_model": "Ensemble: CoxNet+RSF+EST+GBSA (zscore)",
+  "best_single_model": "GBSA (tuned)",
+  "boot_top_vs_tuned_cox": {
+    "delta": 0.02399222077552088,
+    "ci_low": 0.0028095688071503337,
+    "ci_high": 0.045054652202216376,
+    "p_value": 0.032
+  },
+  "submission_path": "artifacts/submissions/submission.csv",
+  "prediction_direction": "Higher prediction = higher progression risk (shorter expected progression-free survival after Day 99)",
+  "n_train": 1146,
+  "n_events": 606,
+  "n_test": 6,
+  "n_raw_features": 243,
+  "n_tuning_trials": 43
+}
